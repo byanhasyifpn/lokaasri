@@ -91,7 +91,7 @@ export default function LaporPage() {
     <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-slate-900">
       <PublicHeader />
 
-      <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-6 sm:px-6 sm:py-10">
+      <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-10 pt-24 sm:px-6 sm:pb-12 sm:pt-28">
         <div className="mb-5 flex items-center justify-between">
           <Link
             href="/"

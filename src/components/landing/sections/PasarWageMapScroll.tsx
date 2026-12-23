@@ -19,6 +19,8 @@ const TITIK_SAMPAH = [
 type Titik = (typeof TITIK_SAMPAH)[number];
 
 const ease = { ease: easeInOut };
+const TITIK_MULAI = 0.46;
+const TITIK_JARAK = 0.12;
 
 function IsiKartu({ titik }: { titik: Titik }) {
   return (
@@ -38,10 +40,10 @@ function IsiKartu({ titik }: { titik: Titik }) {
 }
 
 function Penanda({ titik, index, progress, aktif }: { titik: Titik; index: number; progress: MotionValue<number>; aktif: boolean }) {
-  const mulai = 0.63 + index * 0.06;
+  const mulai = TITIK_MULAI + index * TITIK_JARAK;
   const scale = useTransform(progress, [mulai, mulai + 0.1], [0.3, 1], ease);
   const opacity = useTransform(progress, [mulai, mulai + 0.08], [0, 1], ease);
-  const y = useTransform(progress, [mulai + 0.02, mulai + 0.11], [14, 0], ease);
+  const y = useTransform(progress, [mulai + 0.01, mulai + 0.11], [16, 0], ease);
 
   return (
     <div style={{ left: `${titik.x}%`, top: `${titik.y}%` }} className="absolute">
@@ -85,13 +87,13 @@ export default function PasarWageMapScroll() {
   }, [mobile]);
 
   const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start start", "end end"] });
-  // Spring membuat gerakan tetap halus walau scroll wheel melompat-lompat
-  const halus = useSpring(scrollYProgress, { stiffness: 90, damping: 28, mass: 0.35, restDelta: 0.0001 });
+  // Spring lebih lembut agar gerakan tetap halus walau scroll wheel melompat
+  const halus = useSpring(scrollYProgress, { stiffness: 65, damping: 24, mass: 0.4, restDelta: 0.0001 });
   const p = reduce ? scrollYProgress : halus;
 
   // Nilai intro berbeda untuk desktop dan mobile
   const intro = (desktop: number, hp: number, akhir: number) =>
-    ([v, m]: number[]) => transform(v, [0, 0.24], [m ? hp : desktop, akhir], ease);
+    ([v, m]: number[]) => transform(v, [0, 0.18], [m ? hp : desktop, akhir], ease);
 
   const mapScale = useTransform([p, mobile], intro(0.66, 0.82, 1));
   const mapXNum = useTransform([p, mobile], intro(22, 0, 0));
@@ -100,25 +102,29 @@ export default function PasarWageMapScroll() {
   const mapY = useTransform(mapYNum, (v) => `${v}%`);
   const rotateX = useTransform([p, mobile], intro(28, 16, 0));
   const rotateZ = useTransform([p, mobile], intro(-18, -8, 0));
-  const radius = useTransform(p, [0, 0.22], [28, 0], ease);
+  const radius = useTransform(p, [0, 0.18], [28, 0], ease);
 
-  const introOpacity = useTransform(p, [0, 0.15], [1, 0], ease);
-  const introY = useTransform(p, [0, 0.15], [0, -48], ease);
+  const introOpacity = useTransform(p, [0, 0.12], [1, 0], ease);
+  const introY = useTransform(p, [0, 0.12], [0, -48], ease);
   const introEvents = useTransform(introOpacity, (v) => (v < 0.1 ? "none" : "auto"));
 
-  // Kamera: menyelam saat mulai gelap, lalu zoom out perlahan
-  const camera = useTransform(p, [0.04, 0.3, 0.64], [1, 1.55, 1], ease);
-  const gelap = useTransform(p, [0.2, 0.4], [0, 1], ease);
-  const jalan = useTransform(p, [0.32, 0.64], [0, 1], ease);
-  const keluar = useTransform(p, [0.95, 1], [1, 0]);
+  // Kamera: menyelam saat mulai gelap, lalu zoom out perlahan sebelum titik muncul
+  const camera = useTransform(p, [0.04, 0.24, 0.48], [1, 1.55, 1], ease);
+  const gelap = useTransform(p, [0.14, 0.28], [0, 1], ease);
+  const jalan = useTransform(p, [0.24, 0.48], [0, 1], ease);
+  const keluar = useTransform(p, [0.96, 1], [1, 0]);
 
   useMotionValueEvent(p, "change", (v) => {
-    setAktif(v < 0.65 ? -1 : Math.min(TITIK_SAMPAH.length - 1, Math.floor((v - 0.65) / 0.07)));
+    setAktif(
+      v < TITIK_MULAI
+        ? -1
+        : Math.min(TITIK_SAMPAH.length - 1, Math.floor((v - TITIK_MULAI) / TITIK_JARAK))
+    );
   });
 
   return (
     // id="peta" dipakai IntersectionObserver di LandingContent
-    <section id="peta" ref={containerRef} className="relative h-[450vh] scroll-mt-4 bg-[#0B1220]">
+    <section id="peta" ref={containerRef} className="relative h-[700vh] scroll-mt-4 bg-[#0B1220]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-20 h-32 bg-gradient-to-b from-white to-transparent" />
 
       <motion.div style={{ opacity: keluar }} className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-white">
@@ -216,7 +222,7 @@ export default function PasarWageMapScroll() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className="flex items-start gap-3 rounded-2xl border border-white/15 bg-[#0F172A]/95 p-4 text-white shadow-2xl"
               >
                 <IsiKartu titik={TITIK_SAMPAH[aktif]} />
