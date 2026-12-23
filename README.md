@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ResikWage — Sistem Laporan Sampah Pasar Wage Purwokerto
 
-## Getting Started
+Aplikasi web pelaporan kebersihan dan titik sampah untuk **Pasar Wage Purwokerto** (*Jl. Vihara, Purwokerto Wetan, Kec. Purwokerto Tim., Kabupaten Banyumas, Jawa Tengah 53111*).
 
-First, run the development server:
+## Fitur Utama
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Warga (Tanpa Login):**
+  - Form laporan di `/lapor` dengan kamera langsung (`getUserMedia`, tanpa `<input type="file">`), GPS otomatis, dan watermark waktu WIB + koordinat di `<canvas>`.
+  - Daftar laporan publik di `/laporan` lengkap dengan filter status (`Semua`, `Belum`, `Sedang`, `Selesai`) serta modal perbandingan foto Sebelum & Sesudah.
+- **Petugas (`/petugas`):**
+  - Polling otomatis setiap 30 detik + notifikasi toast & badge jumlah laporan baru.
+  - *Task locking* atomik (`Ambil Tugas`) dan unggah foto bukti bersih (`CameraCapture`).
+- **Admin (`/admin`):**
+  - Ringkasan statistik laporan, tabel monitoring lengkap (foto sebelum/sesudah, lokasi, petugas).
+  - Manajemen akun petugas (tambah akun & *soft-delete* `isActive: false` dengan konfirmasi ketik ulang `username`).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Next.js 16 (App Router) + TypeScript + Tailwind CSS v4
+- Neon PostgreSQL + Prisma ORM
+- Autentikasi Credentials (`bcryptjs` + `jose` JWT HTTP-only cookie)
+- Cloudinary (penyimpanan foto sebelum & sesudah)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Setup Lokal
 
-## Learn More
+1. Salin dan lengkapi environment variables di `.env`:
+   ```env
+   DATABASE_URL="postgresql://..."
+   JWT_SECRET="secret-acak-minimal-32-karakter"
+   CLOUDINARY_CLOUD_NAME="..."
+   CLOUDINARY_API_KEY="..."
+   CLOUDINARY_API_SECRET="..."
+   ```
+2. Install dependensi dan generate Prisma Client:
+   ```bash
+   npm install
+   npx prisma generate
+   npx prisma db push
+   ```
+3. Jalankan seed untuk membuat akun awal:
+   ```bash
+   ./node_modules/.bin/jiti prisma/seed.ts
+   ```
+   - **Admin default:** `admin` / `AdminWage2026!`
+   - **Petugas contoh:** `budi` / `Petugas123!`
+4. Jalankan server development:
+   ```bash
+   npm run dev
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment ke Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Hubungkan repositori ke proyek baru di [Vercel](https://vercel.com).
+2. Tambahkan seluruh environment variables (`DATABASE_URL`, `JWT_SECRET`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`) pada pengaturan **Environment Variables** di Vercel.
+3. Pastikan **Build Command** menjalankan generate Prisma sebelum build:
+   ```bash
+   npx prisma generate && next build
+   ```
+4. Deploy proyek. Pastikan `DATABASE_URL` mengarah ke database Neon PostgreSQL yang sudah di-push (`npx prisma db push`) dan di-seed.
