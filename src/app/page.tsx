@@ -11,7 +11,6 @@ export default function HomePage() {
       {/* Hero: scrollytelling peta Pasar Wage (tidak masuk LandingContent) */}
       <PasarWageMapScroll />
 
-      {/* Sisa section landing */}
       <LandingContent />
 
       <footer className="border-t border-slate-200 bg-white px-5 py-6 text-center text-xs text-slate-500">
