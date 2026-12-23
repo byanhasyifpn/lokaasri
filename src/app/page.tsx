@@ -5,7 +5,7 @@ import { TruckScrollbar } from "@/components/landing/TruckScrollbar";
 
 export default function HomePage() {
   return (
-    <div className="flex min-h-screen w-full flex-col bg-white pr-7 text-slate-900 sm:pr-[42px]">
+    <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-white text-slate-900">
       <PublicHeader />
 
       {/* Hero: scrollytelling peta Pasar Wage (tidak masuk LandingContent) */}

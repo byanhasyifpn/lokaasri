@@ -13,7 +13,7 @@ export function PublicHeader() {
   const isActive = (path: string) => pathname === path;
 
   return (
-    <header className="fixed left-0 right-[28px] top-0 z-50 border-b border-slate-200 bg-white sm:right-[42px]">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 sm:py-3">
         {/* Brand Logo */}
         <Link

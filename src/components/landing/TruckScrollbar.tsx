@@ -57,9 +57,9 @@ export function TruckScrollbar() {
     };
   }, []);
 
-  // Klik atau seret jalur untuk menggulir halaman
   const scrollToPointer = (e: PointerEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
+    const rect = track.current?.getBoundingClientRect();
+    if (!rect) return;
     const truckH = truck.current?.offsetHeight ?? 56;
     const ratio = (e.clientY - rect.top - truckH / 2) / Math.max(1, rect.height - truckH);
     const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -72,22 +72,12 @@ export function TruckScrollbar() {
     <div
       ref={track}
       aria-hidden="true"
-      className="fixed inset-y-0 right-0 z-[9999] w-7 cursor-grab touch-none select-none overflow-visible border-l border-slate-700 bg-slate-800/95 shadow-[-4px_0_12px_rgba(0,0,0,0.25)] backdrop-blur-[2px] active:cursor-grabbing sm:w-[42px]"
-      onPointerDown={(e) => {
-        e.currentTarget.setPointerCapture(e.pointerId);
-        setDragging(true);
-        scrollToPointer(e);
-      }}
-      onPointerMove={(e) => dragging && scrollToPointer(e)}
-      onPointerUp={() => setDragging(false)}
-      onPointerCancel={() => setDragging(false)}
+      className="pointer-events-none fixed inset-y-0 right-1 z-[9999] w-7 select-none overflow-hidden sm:right-2 sm:w-[42px]"
     >
       <style>{`
         html { scrollbar-width: none; }
         html::-webkit-scrollbar { display: none; }
-        .road { position:absolute; left:50%; top:0; bottom:0; border-left:2px dashed #fde047; opacity:.45; }
 
-        /* Menyusut & membalik sumbu (bukan berputar arah) */
         .tk-body {
           transform-origin: center;
           transition: transform .35s cubic-bezier(.4, 0, .2, 1);
@@ -108,7 +98,6 @@ export function TruckScrollbar() {
           .tk-trash { width: 7px; height: 7px; }
         }
 
-        /* Truk menghadap bawah -> sampah terbuang ke kanan atas */
         .tk-trash-up-right {
           animation: tk-fall-up-right 1.2s ease-in infinite;
         }
@@ -119,7 +108,6 @@ export function TruckScrollbar() {
           100% { transform: translate(20px, -36px) rotate(320deg); opacity: 0; }
         }
 
-        /* Truk menghadap atas -> sampah terbuang ke kanan bawah */
         .tk-trash-down-right {
           animation: tk-fall-down-right 1.2s ease-in infinite;
         }
@@ -135,10 +123,18 @@ export function TruckScrollbar() {
           .tk-trash, .tk-move .tk-wheel { animation: none; }
         }
       `}</style>
-      <div className="road" />
+
       <div
         ref={truck}
-        className="relative flex h-[54px] w-full items-center justify-center will-change-transform sm:h-[72px]"
+        className="pointer-events-auto relative flex h-[54px] w-full cursor-grab touch-none items-center justify-center will-change-transform active:cursor-grabbing sm:h-[72px]"
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId);
+          setDragging(true);
+          scrollToPointer(e);
+        }}
+        onPointerMove={(e) => dragging && scrollToPointer(e)}
+        onPointerUp={() => setDragging(false)}
+        onPointerCancel={() => setDragging(false)}
       >
         {dumping &&
           TRASH.map((color, i) => (
@@ -156,7 +152,6 @@ export function TruckScrollbar() {
             />
           ))}
 
-        {/* Truk tetap berotasi 90deg, arah dibalik dengan scaleX agar menyusut */}
         <div
           className={`tk-body relative z-10 flex h-[28px] w-[50px] shrink-0 items-center justify-center sm:h-[40px] sm:w-[68px] ${
             dumping ? "tk-dump" : ""
@@ -167,10 +162,7 @@ export function TruckScrollbar() {
               : "rotate(90deg) scaleX(-1) scaleY(-1)",
           }}
         >
-          <svg
-            viewBox="0 0 96 56"
-            className="h-full w-full overflow-visible"
-          >
+          <svg viewBox="0 0 96 56" className="h-full w-full overflow-hidden">
             <rect x="8" y="39" width="82" height="6" rx="2" fill="#0f172a" />
             <g className="tk-bed">
               <path d="M8 16h54v24H14L8 34Z" fill="#14b8a6" stroke="#ccfbf1" strokeWidth="2" />

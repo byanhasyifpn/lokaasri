@@ -33,6 +33,10 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+
+# File seed yang mungkin berisi password asli / lokal
+prisma/seed.local.ts
+
 # vercel
 .vercel
 
