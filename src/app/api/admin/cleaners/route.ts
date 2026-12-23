@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
-import { Role } from "@/generated/prisma/enums";
+import { Role } from "@/generated/prisma";
 import { getAuthenticatedUser } from "@/lib/auth";
 import { generateStrongPassword } from "@/lib/password";
 import { prisma } from "@/lib/prisma";
