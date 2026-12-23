@@ -162,7 +162,7 @@ export function TruckScrollbar() {
               : "rotate(90deg) scaleX(-1) scaleY(-1)",
           }}
         >
-          <svg viewBox="0 0 96 56" className="h-full w-full overflow-hidden">
+          <svg viewBox="-12 -22 114 82" className="h-full w-full overflow-visible">
             <rect x="8" y="39" width="82" height="6" rx="2" fill="#0f172a" />
             <g className="tk-bed">
               <path d="M8 16h54v24H14L8 34Z" fill="#14b8a6" stroke="#ccfbf1" strokeWidth="2" />
