@@ -258,7 +258,7 @@ export default function LaporanPublikPage() {
                     )}
 
                     <div className="mt-3 space-y-1 text-xs text-slate-500">
-                      <p>Pelapor: {report.reporterName ?? "Warga Anonim"}</p>
+                      <p>Pelapor: {report.reporterName ?? "Anonim"}</p>
                       <p className="flex items-center gap-1">
                         <Clock className="h-3.5 w-3.5" />
                         {formatDateTimeWib(report.createdAt)}
@@ -330,7 +330,7 @@ export default function LaporanPublikPage() {
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
                 <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-600">
-                  Foto Sebelum (Laporan Warga)
+                  Foto Sebelum 
                 </p>
                 <div className="aspect-[4/3] overflow-hidden rounded-lg bg-slate-200">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -344,7 +344,7 @@ export default function LaporanPublikPage() {
 
               <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-3">
                 <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-emerald-800">
-                  Foto Sesudah (Bukti Bersih)
+                  Foto Sesudah
                 </p>
                 <div className="aspect-[4/3] overflow-hidden rounded-lg bg-slate-200">
                   {selectedComparison.afterPhotoUrl && (
