@@ -179,7 +179,7 @@ export function CameraCapture({
         ? `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`
         : "GPS belum terkunci";
 
-    const watermarkText = `ResikWage • Pasar Wage Purwokerto | ${wibTime} | ${coordsText}`;
+    const watermarkText = `LOKAASRI • Telkom University Purwokerto | ${wibTime} | ${coordsText}`;
 
     const fontSize = Math.max(12, Math.round(targetWidth * 0.018));
     const paddingX = Math.round(fontSize * 0.8);

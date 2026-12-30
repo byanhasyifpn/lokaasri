@@ -12,10 +12,9 @@ export const NAV_SECTIONS = [
   { id: "pilah",      label: "Pilah"   },
   { id: "3r",         label: "3R"      },
   { id: "alur",       label: "Alur"    },
-  { id: "peta",       label: "Peta"    },
-  { id: "statistik",  label: "Angka"   },
   { id: "kebiasaan",  label: "Aksi"    },
   { id: "faq",        label: "FAQ"     },
+  { id: "lapor",        label: "Lapor"     },
 ] as const;
 
 export type SectionProps = {

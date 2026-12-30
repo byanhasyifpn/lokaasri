@@ -1,6 +1,6 @@
-# Progress Implementasi — ResikWage
+# Progress Implementasi — LokaAsri
 
-Dokumen ini mencatat status pengerjaan aplikasi **ResikWage** (Sistem Laporan Sampah Pasar Wage Purwokerto).
+Dokumen ini mencatat status pengerjaan aplikasi **LokaAsri** (Sistem Laporan Sampah Telkom University Purwokerto).
 
 **Terakhir diperbarui:** 23 Desember 2026
 
@@ -43,9 +43,9 @@ Dokumen ini mencatat status pengerjaan aplikasi **ResikWage** (Sistem Laporan Sa
 - [x] `PATCH /api/reports/[id]/complete` (upload foto bukti bersih & update status ke `SUDAH_DIBERSIHKAN`)
 - [x] `GET /api/admin/cleaners`, `POST /api/admin/cleaners`, `DELETE /api/admin/cleaners/[id]` (soft-delete + verifikasi ketik ulang username)
 
-### Fase 5: Antarmuka Warga (Publik, Tanpa Login)
+### Fase 5: Antarmuka Civitas Akademika (Publik, Tanpa Login)
 - [x] Terapkan tema Clean Light Mode (`#F8FAFC` bg, `#FFFFFF` card, aksen teal `#0F766E`) di `globals.css` & `layout.tsx`
-- [x] Landing page `/` yang bersih untuk Pasar Wage Purwokerto
+- [x] Landing page `/` yang bersih untuk Telkom University Purwokerto
 - [x] Komponen kamera langsung (`getUserMedia`) tanpa `<input type="file">` (`src/components/CameraCapture.tsx`)
 - [x] Watermark otomatis waktu & koordinat GPS di `<canvas>` sebelum upload (`src/components/CameraCapture.tsx`)
 - [x] Pengambilan GPS otomatis (`navigator.geolocation`) pada form laporan (`src/components/LiveLocationBadge.tsx`)
@@ -65,6 +65,6 @@ Dokumen ini mencatat status pengerjaan aplikasi **ResikWage** (Sistem Laporan Sa
 
 ### Fase 8: Verifikasi & Quality Check
 - [x] Verifikasi `npx tsc --noEmit` dan `npm run lint` bebas error
-- [ ] Uji alur End-to-End: Warga lapor (kamera + GPS + watermark) → Petugas terima notif, klaim, & selesaikan → Admin pantau & kelola petugas
-- [x] Pastikan tidak ada `<input type="file">` pada form laporan Warga
+- [ ] Uji alur End-to-End: Civitas Akademika lapor (kamera + GPS + watermark) → Petugas terima notif, klaim, & selesaikan → Admin pantau & kelola petugas
+- [x] Pastikan tidak ada `<input type="file">` pada form laporan Civitas Akademika
 - [x] Rapikan `README.md` untuk deployment ke Vercel

@@ -395,8 +395,8 @@ export default function AdminDashboardPage() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
            <Image
-              src="/images/logo-resikwage.png"
-              alt="Logo ResikWage"
+              src="/images/lokaasri.png"
+              alt="Logo LokaAsri"
               width={50}
               height={50}
               priority
@@ -404,7 +404,7 @@ export default function AdminDashboardPage() {
             />
             <div>
               <span className="block text-sm font-bold text-slate-900 sm:text-base">
-                ResikWage Admin
+                LokaAsri Admin
               </span>
               <span className="block text-[11px] text-slate-500">
                 {currentUser

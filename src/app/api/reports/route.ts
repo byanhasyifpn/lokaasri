@@ -11,8 +11,29 @@ const VALID_STATUSES = new Set<ReportStatus>([
   ReportStatus.SUDAH_DIBERSIHKAN,
 ]);
 
+const REPORT_ZONES = [
+  "Gedung DC",
+  "Gedung TT",
+  "Kantin",
+  "Parkiran",
+  "Taman/Lapangan",
+  "Lainnya",
+] as const;
+
+const TICKET_PREFIX = "LA-";
+const TICKET_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+function generateTicketCode(): string {
+  let suffix = "";
+  for (let i = 0; i < 4; i += 1) {
+    suffix += TICKET_ALPHABET[Math.floor(Math.random() * TICKET_ALPHABET.length)];
+  }
+  return `${TICKET_PREFIX}${suffix}`;
+}
+
 const createReportSchema = z.object({
   reporterName: z.string().trim().max(80, "Nama maksimal 80 karakter").optional(),
+  zone: z.enum(REPORT_ZONES).optional(),
   description: z
     .string()
     .trim()
@@ -104,6 +125,7 @@ export async function POST(request: Request) {
 
     const {
       reporterName,
+      zone,
       description,
       locationLabel,
       latitude,
@@ -117,32 +139,50 @@ export async function POST(request: Request) {
     }
 
     const uploadResult = await uploadImageToCloudinary(photoDataUrl, {
-      folder: "resik-wage/before",
+      folder: "loka-asri/before",
     });
 
-    const report = await prisma.report.create({
-      data: {
-        reporterName: reporterName && reporterName.length > 0 ? reporterName : null,
-        description: description && description.length > 0 ? description : null,
-        locationLabel:
-          locationLabel && locationLabel.length > 0
-            ? locationLabel
-            : "Pasar Wage Purwokerto",
-        latitude,
-        longitude,
-        beforePhotoUrl: uploadResult.url,
-        status: ReportStatus.BELUM_DIBERSIHKAN,
-      },
-      include: {
-        assignedTo: {
-          select: {
-            id: true,
-            name: true,
-            username: true,
+    let report = null;
+    for (let attempt = 0; attempt < 5 && !report; attempt += 1) {
+      try {
+        report = await prisma.report.create({
+          data: {
+            ticketCode: generateTicketCode(),
+            reporterName: reporterName && reporterName.length > 0 ? reporterName : null,
+            zone: zone ?? null,
+            description: description && description.length > 0 ? description : null,
+            locationLabel:
+              locationLabel && locationLabel.length > 0
+                ? locationLabel
+                : "Telkom University Purwokerto",
+            latitude,
+            longitude,
+            beforePhotoUrl: uploadResult.url,
+            status: ReportStatus.BELUM_DIBERSIHKAN,
           },
-        },
-      },
-    });
+          include: {
+            assignedTo: {
+              select: {
+                id: true,
+                name: true,
+                username: true,
+              },
+            },
+          },
+        });
+      } catch (error) {
+        const isUniqueViolation =
+          typeof error === "object" &&
+          error !== null &&
+          "code" in error &&
+          (error as { code?: string }).code === "P2002";
+        if (!isUniqueViolation || attempt === 4) throw error;
+      }
+    }
+
+    if (!report) {
+      throw new Error("Gagal membuat kode tiket laporan");
+    }
 
     return NextResponse.json({ report }, { status: 201 });
   } catch (error) {

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import {
   AlertCircle,
   Bell,
@@ -303,12 +304,17 @@ export default function PetugasDashboardPage() {
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F766E] text-white shadow-sm">
-              <Sparkles className="h-5 w-5" />
-            </span>
+            <Image
+              src="/images/lokaasri.png"
+              alt="Logo LokaAsri"
+              width={36}
+              height={36}
+              className="h-9 w-9 shrink-0 rounded-xl object-contain"
+              priority
+            />
             <div>
               <span className="block text-sm font-bold text-slate-900 sm:text-base">
-                ResikWage Petugas
+                LokaAsri Petugas
               </span>
               <span className="block text-[11px] text-slate-500">
                 {currentUser

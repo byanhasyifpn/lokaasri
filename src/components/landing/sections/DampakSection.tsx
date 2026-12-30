@@ -10,33 +10,33 @@ const IMPACTS = [
     num: "01",
     icon: CloudRain,
     title: "Saluran tersumbat",
-    text: "Plastik dan sisa kemasan menghalangi aliran air. Saat hujan deras, genangan lebih mudah muncul di lorong pasar.",
-    action: "Sapu area depan lapak sebelum tutup dan buang ke tempat sampah tertutup.",
-    metric: "Risiko genangan meningkat di lorong utama",
+    text: "Plastik dan sisa kemasan minuman menghalangi aliran air. Saat hujan deras, genangan lebih mudah muncul di selasar gedung dan area parkir.",
+    action: "Buang sampah ke tempat sampah terdekat setelah beraktivitas dan jangan meninggalkannya di selasar.",
+    metric: "Risiko genangan di selasar dan area parkir",
   },
   {
     num: "02",
     icon: Bug,
     title: "Sarang pembawa penyakit",
-    text: "Sisa makanan menarik lalat, tikus, dan kecoak yang dapat memindahkan kuman ke bahan pangan.",
-    action: "Ikat rapat kantong sampah basah agar tidak mengundang lalat.",
-    metric: "Menjaga higienitas bahan pangan segar",
+    text: "Sisa makanan dan wadah minuman yang menumpuk menarik lalat, semut, serta kecoak di sekitar area belajar dan tempat makan.",
+    action: "Kosongkan sisa minuman dan tutup rapat kemasan makanan sebelum dibuang ke tempat sampah.",
+    metric: "Menjaga higienitas area kantin dan ruang belajar",
   },
   {
     num: "03",
     icon: Wind,
     title: "Bau menyengat",
-    text: "Sayur, buah, dan sisa ikan cepat membusuk di udara hangat sehingga pedagang dan pembeli terganggu.",
-    action: "Pisahkan sampah organik harian agar diangkut lebih cepat oleh petugas.",
-    metric: "Kenyamanan transaksi pedagang & pengunjung",
+    text: "Sampah organik dari sisa makanan cepat membusuk di udara lembap sehingga mengganggu kenyamanan civitas akademika yang melintas.",
+    action: "Pisahkan sampah organik dan anorganik sesuai jenis tempat sampah agar lebih mudah diangkut petugas.",
+    metric: "Kenyamanan ruang bersama bagi mahasiswa & dosen",
   },
   {
     num: "04",
     icon: Droplets,
     title: "Air tercemar",
-    text: "Cairan dari tumpukan sampah dapat meresap ke tanah atau mengalir ke selokan.",
-    action: "Gunakan wadah kedap air untuk limbah cair atau sisa ikan.",
-    metric: "Melindungi saluran air Jl. Vihara",
+    text: "Cairan dari tumpukan sampah basah dapat meresap ke tanah atau mengalir masuk ke selokan di sekitar kampus.",
+    action: "Pastikan limbah cair atau sisa minuman dibuang pada wadah yang tertutup dan tidak bocor.",
+    metric: "Menjaga kebersihan drainase lingkungan kampus",
   },
 ];
 
@@ -51,7 +51,7 @@ export function DampakSection() {
         <h2 className={H2}>Apa akibatnya jika sampah dibiarkan</h2>
         <p className="mt-3 text-sm text-slate-600 sm:text-base">
           Pilih salah satu kondisi di bawah untuk melihat dampaknya terhadap
-          aktivitas pasar dan langkah pencegahannya.
+          lingkungan kampus dan langkah pencegahannya.
         </p>
       </div>
 
@@ -111,7 +111,7 @@ export function DampakSection() {
           <h3 className="mt-5 text-2xl font-semibold text-slate-900">{data.title}</h3>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">{data.text}</p>
           <div className="mt-6 rounded-xl border border-teal-100 bg-teal-50 p-4">
-            <p className="text-xs font-semibold text-[#0F766E]">Tindakan di area lapak</p>
+            <p className="text-xs font-semibold text-[#0F766E]">Tindakan di area kampus</p>
             <p className="mt-1 text-sm text-slate-800">{data.action}</p>
           </div>
           <p className="mt-4 text-xs text-slate-500">Fokus: {data.metric}</p>

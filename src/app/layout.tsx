@@ -14,11 +14,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "ResikWage — Sistem Laporan Sampah Pasar Wage Purwokerto",
-    template: "%s | ResikWage",
+    default: "LokaAsri — Sistem Laporan Sampah Telkom University Purwokerto",
+    template: "%s | LokaAsri",
   },
   description:
-    "Layanan pelaporan kebersihan dan titik sampah Pasar Wage Purwokerto (Jl. Vihara, Purwokerto Wetan, Banyumas) secara transparan dan real-time.",
+    "Layanan pelaporan kebersihan dan titik sampah Telkom University Purwokerto (Jl. DI Panjaitan No. 128, Purwokerto Kidul, Banyumas) secara transparan dan real-time.",
   icons: {
     icon: [
       { url: "/images/logo-resikwage.png", sizes: "32x32", type: "image/png" },

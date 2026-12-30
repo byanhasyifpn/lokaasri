@@ -1,10 +1,10 @@
-# ResikWage — Sistem Laporan Sampah Pasar Wage Purwokerto
+# LokaAsri — Sistem Laporan Sampah Telkom University Purwokerto
 
-Aplikasi web pelaporan kebersihan dan titik sampah untuk **Pasar Wage Purwokerto** (*Jl. Vihara, Purwokerto Wetan, Kec. Purwokerto Tim., Kabupaten Banyumas, Jawa Tengah 53111*).
+Aplikasi web pelaporan kebersihan dan titik sampah untuk **Telkom University Purwokerto** (*Jl. DI Panjaitan No. 128, Purwokerto Kidul, Kec. Purwokerto Sel., Kabupaten Banyumas, Jawa Tengah*).
 
 ## Fitur Utama
 
-- **Warga (Tanpa Login):**
+- **Civitas Akademika (Tanpa Login):**
   - Form laporan di `/lapor` dengan kamera langsung (`getUserMedia`, tanpa `<input type="file">`), GPS otomatis, dan watermark waktu WIB + koordinat di `<canvas>`.
   - Daftar laporan publik di `/laporan` lengkap dengan filter status (`Semua`, `Belum`, `Sedang`, `Selesai`) serta modal perbandingan foto Sebelum & Sesudah.
 - **Petugas (`/petugas`):**

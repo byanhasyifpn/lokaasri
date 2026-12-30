@@ -1,17 +1,17 @@
-# Product Requirements Document (PRD) — ResikWage
+# Product Requirements Document (PRD) — LokaAsri
 
-**Nama Aplikasi:** ResikWage (Sistem Laporan Sampah Pasar Wage Purwokerto)  
-**Lokasi Target:** Pasar Wage Purwokerto — Jl. Vihara, Purwokerto Wetan, Kec. Purwokerto Tim., Kabupaten Banyumas, Jawa Tengah 53111  
+**Nama Aplikasi:** LokaAsri (Sistem Laporan Sampah Telkom University Purwokerto)  
+**Lokasi Target:** Telkom University Purwokerto — Jl. DI Panjaitan No. 128, Purwokerto Kidul, Kec. Purwokerto Sel., Kabupaten Banyumas, Jawa Tengah  
 **Tanggal Dokumen:** 23 Desember 2026  
 
 ---
 
 ## 1. Latar Belakang & Tujuan
 
-Pasar Wage merupakan salah satu pasar tradisional utama di Purwokerto dengan aktivitas perdagangan yang padat setiap hari. Penumpukan sampah di titik-titik tertentu sering kali terlambat ditangani karena pelaporan masih bersifat manual atau tidak terpantau status penyelesaiannya.
+Telkom University Purwokerto merupakan salah satu pasar tradisional utama di Purwokerto dengan aktivitas perdagangan yang padat setiap hari. Penumpukan sampah di titik-titik tertentu sering kali terlambat ditangani karena pelaporan masih bersifat manual atau tidak terpantau status penyelesaiannya.
 
-**ResikWage** hadir sebagai aplikasi web yang menghubungkan **Warga/Pengunjung Pasar**, **Petugas Kebersihan**, dan **Admin Pengelola Pasar** dalam satu alur pelaporan yang cepat, akuntabel, dan transparan:
-- Memudahkan warga melaporkan titik sampah secara langsung dari lokasi kejadian tanpa perlu membuat akun.
+**LokaAsri** hadir sebagai aplikasi web yang menghubungkan **Civitas Akademika (tanpa login)**, **Petugas Kebersihan**, dan **Admin Pengelola Kampus** dalam satu alur pelaporan yang cepat, akuntabel, dan transparan:
+- Memudahkan civitas akademika melaporkan titik sampah secara langsung dari lokasi kejadian tanpa perlu membuat akun.
 - Menjamin keaslian laporan melalui pengambilan foto kamera langsung (*live camera*) yang diberi watermark waktu dan koordinat GPS secara otomatis.
 - Memastikan setiap laporan ditangani oleh satu petugas yang jelas (*task locking*) hingga tuntas dengan bukti foto sesudah dibersihkan.
 - Memberikan visibilitas penuh kepada Admin untuk memantau kinerja kebersihan dan mengelola akun petugas.
@@ -44,7 +44,7 @@ Aplikasi menggunakan pendekatan **Clean Light Mode** yang bersih, profesional, d
   - `BELUM_DIBERSIHKAN`: Amber / Merah lembut (menunggu penanganan)
   - `SEDANG_DIBERSIHKAN`: Biru / Cyan lembut (sedang ditangani petugas)
   - `SUDAH_DIBERSIHKAN`: Hijau / Emerald lembut (selesai dibersihkan)
-- **Responsivitas:** *Mobile-first* untuk Warga dan Petugas di area pasar, serta tata letak tabel/grid yang lega untuk Admin di desktop.
+- **Responsivitas:** *Mobile-first* untuk Civitas Akademika dan Petugas di area kampus, serta tata letak tabel/grid yang lega untuk Admin di desktop.
 
 ---
 
@@ -52,27 +52,29 @@ Aplikasi menggunakan pendekatan **Clean Light Mode** yang bersih, profesional, d
 
 Aplikasi memiliki **3 Role**:
 
-### 4.1. Warga (Publik — Tanpa Login)
-Warga dapat langsung mengakses halaman utama tanpa registrasi atau login.
+### 4.1. Civitas Akademika (Publik — Tanpa Login)
+Civitas Akademika dapat langsung mengakses halaman utama tanpa registrasi atau login.
 1. **Landing Page Bersih:**
-   - Informasi singkat sistem ResikWage & lokasi Pasar Wage Purwokerto.
+   - Informasi singkat sistem LokaAsri & lokasi Telkom University Purwokerto.
    - Akses cepat ke form "Buat Laporan Sampah" dan daftar laporan terkini.
 2. **Form Laporan Sampah:**
-   - **Nama Pelapor (Opsional):** Jika dikosongkan, tersimpan sebagai `"Warga Anonim"` (atau `null` dan ditampilkan sebagai Anonim).
-   - **Deskripsi / Patokan Lokasi:** Keterangan singkat titik sampah (mis. "Dekat Los Sayur Timur" atau "Samping Pintu Jl. Vihara").
+   - **Zona / Kawasan (Wajib):** Pelapor memilih zona lokasi sampah: `Gedung DC`, `Gedung TT`, `Kantin`, `Parkiran`, `Taman/Lapangan`, atau `Lainnya`.
+   - **Kode Tiket:** Setiap laporan baru otomatis mendapat kode tiket unik berformat `LA-XXXX` (4 karakter alfanumerik tanpa karakter ambigu) yang ditampilkan di layar sukses dan dipakai untuk memantau status laporan.
+   - **Nama Pelapor (Opsional):** Jika dikosongkan, tersimpan sebagai `"Anonim"` (atau `null` dan ditampilkan sebagai Anonim).
+   - **Deskripsi / Patokan Lokasi:** Keterangan singkat titik sampah (mis. "Dekat tangga Gedung DC" atau "Samping Kantin Gedung TT").
    - **GPS Otomatis:** Mengambil `latitude` dan `longitude` secara otomatis melalui `navigator.geolocation`. Sistem menampilkan status akurasi/koordinat dan menolak submit jika izin lokasi belum diberikan atau koordinat belum tersedia.
    - **Foto HANYA dari Kamera Langsung (`getUserMedia`):**
      - Menggunakan `navigator.mediaDevices.getUserMedia` (memprioritaskan kamera belakang `facingMode: "environment"`).
-     - **DILARANG KERAS** menyediakan `<input type="file">` pada form warga agar pelapor tidak bisa mengunggah foto lama dari galeri.
+     - **DILARANG KERAS** menyediakan `<input type="file">` pada form civitas akademika agar pelapor tidak bisa mengunggah foto lama dari galeri.
    - **Watermark Otomatis di `<canvas>`:**
      - Saat tombol ambil foto ditekan, frame video digambar ke elemen `<canvas>`.
      - Di atas gambar langsung ditambahkan watermark berisi:
-       - Label: `ResikWage - Pasar Wage Purwokerto`
+       - Label: `LokaAsri - Telkom University Purwokerto`
        - Waktu pengambilan (tanggal & jam lokal WIB)
        - Koordinat GPS (`Lat, Lng`)
      - Hasil gambar dari `<canvas>` dikirim ke server/Cloudinary sebagai foto sebelum dibersihkan (`beforeImageUrl`).
 3. **Daftar & Status Laporan Publik:**
-   - Warga dapat melihat daftar laporan terbaru beserta statusnya:
+   - Civitas Akademika dapat melihat daftar laporan terbaru beserta statusnya:
      - `BELUM_DIBERSIHKAN`
      - `SEDANG_DIBERSIHKAN`
      - `SUDAH_DIBERSIHKAN`
@@ -140,8 +142,10 @@ model User {
 
 model Report {
   id             String       @id @default(cuid())
+  ticketCode     String       @unique
   reporterName   String?
   description    String?
+  zone           String?
   latitude       Float
   longitude      Float
   beforeImageUrl String
@@ -158,6 +162,7 @@ model Report {
 
   @@index([status, createdAt])
   @@index([petugasId])
+  @@index([zone])
 }
 ```
 
@@ -166,7 +171,7 @@ model Report {
 ## 6. Rancangan Rute Halaman & API
 
 ### 6.1. Halaman (App Router)
-- `/` — Landing page Warga: hero bersih, form laporan kamera langsung + GPS + watermark canvas, dan daftar laporan publik beserta foto sebelum/sesudah.
+- `/` — Landing page Civitas Akademika: hero bersih, form laporan kamera langsung + GPS + watermark canvas, dan daftar laporan publik beserta foto sebelum/sesudah.
 - `/login` — Halaman login untuk `PETUGAS` dan `ADMIN`.
 - `/petugas` — Dashboard Petugas (dilindungi auth `PETUGAS`): notifikasi polling/toast laporan baru, daftar tugas, aksi ambil tugas (task locking), dan upload bukti selesai.
 - `/admin` — Dashboard Admin (dilindungi auth `ADMIN`): monitoring semua laporan (foto sebelum/sesudah & petugas), serta manajemen akun petugas (tambah & soft-delete dengan ketik ulang username).
@@ -175,8 +180,8 @@ model Report {
 - `POST /api/auth/login` — Validasi `username` & `password` (`bcryptjs`), cek `isActive === true`, terbitkan JWT (`jose`) ke HTTP-only cookie.
 - `POST /api/auth/logout` — Hapus HTTP-only cookie sesi.
 - `GET /api/auth/me` — Ambil profil user dari cookie sesi saat ini.
-- `GET /api/reports` — Daftar laporan (publik untuk halaman warga; mendukung filter status/since untuk polling petugas dan detail lengkap untuk admin).
-- `POST /api/reports` — Buat laporan baru dari Warga (upload foto hasil canvas ke Cloudinary, simpan koordinat & metadata ke DB).
+- `GET /api/reports` — Daftar laporan (publik untuk halaman civitas akademika; mendukung filter status/since untuk polling petugas dan detail lengkap untuk admin).
+- `POST /api/reports` — Buat laporan baru dari Civitas Akademika (upload foto hasil canvas ke Cloudinary, simpan koordinat, zona, & metadata ke DB, serta terbitkan kode tiket unik `LA-XXXX`).
 - `PATCH /api/reports/[id]/claim` — *(Petugas)* Task locking atomik dari `BELUM_DIBERSIHKAN` ke `SEDANG_DIBERSIHKAN`.
 - `PATCH /api/reports/[id]/complete` — *(Petugas)* Upload foto bukti bersih ke Cloudinary & ubah status ke `SUDAH_DIBERSIHKAN`.
 - `GET /api/admin/petugas` — *(Admin)* Daftar semua petugas.
@@ -190,5 +195,5 @@ model Report {
 1. **Password Hashing:** Semua password di-hash menggunakan `bcryptjs` dengan salt rounds yang memadai.
 2. **Session Management:** Token JWT ditandatangani dengan `jose` (`HS256`) dan disimpan di HTTP-only, `SameSite=Lax`, `Secure` (di production) cookie.
 3. **Authorization Check:** Setiap endpoint `/api/admin/*` wajib memverifikasi `role === 'ADMIN'` dan `isActive === true`; endpoint petugas wajib memverifikasi `role === 'PETUGAS'` (atau `ADMIN` bila relevan) dan `isActive === true` langsung terhadap database agar akun yang baru di-soft-delete langsung terblokir.
-4. **Anti-Galeri Warga:** Form warga secara teknis hanya merender komponen kamera `getUserMedia` + `<canvas>` tanpa elemen `<input type="file">` sama sekali.
+4. **Anti-Galeri Civitas Akademika:** Form civitas akademika secara teknis hanya merender komponen kamera `getUserMedia` + `<canvas>` tanpa elemen `<input type="file">` sama sekali.
 5. **Atomicity Task Locking:** Klaim tugas memakai kondisi `where: { id, status: 'BELUM_DIBERSIHKAN' }` di Prisma agar bebas *race condition*.

@@ -2,84 +2,158 @@
 
 import { useState } from "react";
 import { Check, Leaf, Recycle, RefreshCw } from "lucide-react";
-import { H2 } from "../shared";
+
 import { SectionWrapper } from "../SectionWrapper";
 
 const THREE_R = [
   {
+    id: "reduce",
+    num: "01",
     icon: Leaf,
     title: "Reduce",
     sub: "Kurangi dari awal",
+    desc: "Langkah paling efektif adalah mencegah sampah muncul sejak sebelum masuk tas atau meja kelas.",
     list: [
-      "Bawa tas belanja sendiri dari rumah",
-      "Pilih barang tanpa kemasan plastik berlapis",
-      "Beli bahan segar secukupnya agar tidak terbuang",
+      "Kumpulkan tugas dalam format digital jika tidak diminta cetak",
+      "Tolak sedotan atau kantong plastik saat membeli minum di kantin",
+      "Pesan makanan secukupnya agar tidak ada sisa terbuang",
     ],
   },
   {
+    id: "reuse",
+    num: "02",
     icon: RefreshCw,
     title: "Reuse",
     sub: "Gunakan ulang",
+    desc: "Memperpanjang masa pakai barang harian di kampus menghemat biaya sekaligus mengurangi timbulan plastik.",
     list: [
-      "Pakai wadah tertutup sendiri untuk ikan dan daging",
-      "Simpan kardus utuh untuk mengangkut dagangan",
-      "Gunakan botol minum isi ulang selama beraktivitas",
+      "Bawa tumbler sendiri dan isi ulang di dispenser air kampus",
+      "Gunakan kotak makan saat membeli makanan untuk dibawa ke selasar",
+      "Manfaatkan sisi belakang kertas bekas print untuk catatan atau coretan",
     ],
   },
   {
+    id: "recycle",
+    num: "03",
     icon: Recycle,
     title: "Recycle",
     sub: "Daur ulang terpilah",
+    desc: "Sampah yang masih bernilai baru bisa diolah jika dipisahkan sejak awal sesuai tempat sampah di kampus.",
     list: [
-      "Pisahkan botol plastik, kertas kering, dan kaleng",
-      "Olah sisa sayur pasar menjadi kompos",
-      "Setorkan barang layak daur ke bank sampah terdekat",
+      "Kosongkan dan pisahkan botol plastik, kaleng, serta kertas kering",
+      "Buang sisa makanan kantin ke tempat sampah organik agar tidak mencemari plastik",
+      "Pisahkan baterai bekas atau limbah elektronik ke wadah khusus B3",
     ],
   },
 ];
 
 export function TigaRSection() {
-  const [r, setR] = useState(0);
-  const RIcon = THREE_R[r].icon;
+  const [active, setActive] = useState(0);
+  const [checked, setChecked] = useState<Record<string, boolean>>({});
+
+  const current = THREE_R[active];
+  const CurrentIcon = current.icon;
+
+  const toggleItem = (key: string) => {
+    setChecked((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const doneCount = current.list.filter(
+    (_, idx) => checked[`${current.id}-${idx}`]
+  ).length;
 
   return (
-    <SectionWrapper id="3r" className="bg-[#0F766E] text-white">
-      <h2 className={H2}>Kebiasaan 3R di pasar</h2>
-      <div className="mt-8 grid grid-cols-3 gap-3">
-        {THREE_R.map((x, i) => (
-          <button
-            key={x.title}
-            type="button"
-            onClick={() => setR(i)}
-            aria-pressed={r === i}
-            className={`border-b-2 py-3 text-left transition-[border-color,opacity,transform] duration-200 active:scale-[0.98] ${
-              r === i
-                ? "border-yellow-400 opacity-100"
-                : "border-white/40 opacity-65 hover:opacity-90"
-            }`}
-          >
-            <span className="block text-xl font-semibold sm:text-3xl">{x.title}</span>
-            <span className="text-xs text-teal-100 sm:text-sm">{x.sub}</span>
-          </button>
-        ))}
+    <SectionWrapper id="3r" className="bg-white text-slate-900">
+      <div className="max-w-2xl">
+        <h2>Kebiasaan 3R di kampus</h2>
+        <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+          Tiga langkah sederhana yang bisa langsung diterapkan saat berkuliah. Centang kebiasaan yang sudah kamu lakukan.
+        </p>
       </div>
-      <div
-        key={r}
-        className="rw-stage mt-10 grid items-center gap-8 rounded-2xl border border-white/30 bg-teal-700 p-6 sm:grid-cols-[0.8fr_1.4fr] sm:p-8"
-      >
-        <div className="flex flex-col items-center justify-center rounded-xl bg-teal-950 py-10">
-          <RIcon className="h-24 w-24 stroke-[1.5] text-yellow-300" />
-          <span className="mt-3 text-sm font-medium text-teal-100">
-            {THREE_R[r].title} • {THREE_R[r].sub}
-          </span>
+
+      <div className="mt-10 border-b border-slate-200">
+        <div
+          className="grid grid-cols-3 gap-2 sm:flex sm:gap-8"
+          role="tablist"
+          aria-label="Kategori 3R"
+        >
+          {THREE_R.map((item, i) => {
+            const isActive = active === i;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActive(i)}
+                className={`relative -mb-px border-b-2 pb-3.5 text-left transition-colors duration-200 ${
+                  isActive
+                    ? "border-[#0F766E] text-slate-900"
+                    : "border-transparent text-slate-400 hover:text-slate-700"
+                }`}
+              >
+                <span className="flex items-baseline gap-2">
+                  <span className="font-mono text-xs tabular-nums">{item.num}</span>
+                  <span className="text-base font-semibold sm:text-xl">{item.title}</span>
+                </span>
+                <span className="mt-0.5 hidden text-xs sm:block">{item.sub}</span>
+              </button>
+            );
+          })}
         </div>
-        <ul className="space-y-4">
-          {THREE_R[r].list.map((t) => (
-            <li key={t} className="flex items-start gap-3 text-base">
-              <Check className="mt-0.5 h-5 w-5 shrink-0 stroke-[1.5] text-yellow-300" />
-              <span>{t}</span>
-            </li>
-          ))}
+      </div>
+
+      <div
+        key={current.id}
+        className="rw-stage mt-8 grid items-start gap-8 md:grid-cols-[0.85fr_1.4fr] md:gap-12"
+      >
+        <div>
+          <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-[#0F766E]">
+            <CurrentIcon className="h-5 w-5 stroke-[1.5]" />
+          </span>
+          <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-900">
+            {current.title} — {current.sub}
+          </h3>
+          <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+            {current.desc}
+          </p>
+          <p className="mt-5 font-mono text-xs text-slate-400 tabular-nums">
+            {doneCount} / {current.list.length} diterapkan
+          </p>
+        </div>
+
+        <ul className="divide-y divide-slate-200 border-y border-slate-200">
+          {current.list.map((text, idx) => {
+            const key = `${current.id}-${idx}`;
+            const isChecked = !!checked[key];
+            return (
+              <li key={key}>
+                <button
+                  type="button"
+                  onClick={() => toggleItem(key)}
+                  aria-pressed={isChecked}
+                  className="flex w-full items-start gap-3.5 py-4 text-left transition-colors hover:bg-slate-50/70 sm:px-2"
+                >
+                  <span
+                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors ${
+                      isChecked
+                        ? "border-[#0F766E] bg-[#0F766E] text-white"
+                        : "border-slate-300 bg-white text-transparent"
+                    }`}
+                  >
+                    <Check className="h-3.5 w-3.5 stroke-[2.2]" />
+                  </span>
+                  <span
+                    className={`text-sm leading-relaxed transition-colors sm:text-[15px] ${
+                      isChecked ? "text-slate-400 line-through" : "text-slate-800"
+                    }`}
+                  >
+                    {text}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </SectionWrapper>

@@ -76,7 +76,7 @@ export async function PATCH(
 
     const uploadResult = await uploadImageToCloudinary(
       parsed.data.photoDataUrl,
-      { folder: "resik-wage/after" },
+      { folder: "loka-asri/after" },
     );
 
     const updated = await prisma.report.updateMany({

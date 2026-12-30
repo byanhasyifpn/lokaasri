@@ -123,8 +123,8 @@ export default function LoginPage() {
           >
             <div className="relative h-14 w-14 overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-lg shadow-teal-950/60">
               <Image
-                src="/images/logo-resikwageputih.png"
-                alt="Logo ResikWage"
+                src="/images/lokaasri-putih.png"
+                alt="Logo LokaAsri"
                 fill
                 priority
                 sizes="56px"
@@ -132,11 +132,11 @@ export default function LoginPage() {
               />
             </div>
             <span className="text-2xl font-bold tracking-tight text-white">
-              ResikWage
+              LokaAsri
             </span>
           </Link>
           <p className="mt-1.5 text-sm text-slate-400">
-            Portal Login Petugas &amp; Admin Pasar Wage Purwokerto
+            Portal Login Petugas &amp; Admin LokaAsri
           </p>
         </div>
 

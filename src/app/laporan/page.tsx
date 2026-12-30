@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
+  ArrowLeft,
   Camera,
   CheckCircle2,
   Clock,
@@ -143,13 +144,21 @@ export default function LaporanPublikPage() {
       <PublicHeader />
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-24 pb-6 sm:px-6 sm:pt-28 sm:pb-10">
+        <Link
+          href="/"
+          className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition hover:text-[#0F766E]"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Kembali ke Beranda
+        </Link>
+
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h1 className="text-2xl font-bold text-slate-900">
-              Daftar Laporan Sampah Warga
+              Daftar Laporan Sampah
             </h1>
             <p className="mt-1 text-sm text-slate-600">
-              Pantau status penanganan kebersihan di Pasar Wage Purwokerto.
+              Pantau status penanganan kebersihan di Telkom University Purwokerto.
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -209,7 +218,7 @@ export default function LaporanPublikPage() {
               Belum ada laporan untuk kategori ini.
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              Jika menemukan titik sampah di Pasar Wage, silakan kirim laporan
+              Jika menemukan titik sampah di Telkom University Purwokerto, silakan kirim laporan
               baru.
             </p>
           </div>

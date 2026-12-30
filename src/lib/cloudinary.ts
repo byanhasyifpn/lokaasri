@@ -1,6 +1,6 @@
 import { v2 as cloudinary, type UploadApiResponse } from "cloudinary";
 
-const DEFAULT_FOLDER = "resik-wage";
+const DEFAULT_FOLDER = "loka-asri";
 
 function ensureCloudinaryConfigured() {
   const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
@@ -26,7 +26,7 @@ export interface CloudinaryUploadResult {
 
 /**
  * Uploads a base64 data URI, base64 string, or Buffer image to Cloudinary
- * inside the `resik-wage` folder by default.
+ * inside the `loka-asri` folder by default.
  */
 export async function uploadImageToCloudinary(
   input: string | Buffer,

@@ -28,7 +28,7 @@ function assertStrongPassword(password: string, envName: string): void {
 async function main() {
   const adminUsername = requireEnv("SEED_ADMIN_USERNAME").toLowerCase();
   const adminPassword = requireEnv("SEED_ADMIN_PASSWORD");
-  const adminName = process.env.SEED_ADMIN_NAME?.trim() || "Admin Pasar Wage";
+  const adminName = process.env.SEED_ADMIN_NAME?.trim() || "Admin LokaAsri";
   const forceResetAdmin = process.env.FORCE_RESET_ADMIN_PASSWORD === "true";
 
   assertStrongPassword(adminPassword, "SEED_ADMIN_PASSWORD");

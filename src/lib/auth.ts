@@ -4,7 +4,7 @@ import { SignJWT, jwtVerify } from "jose";
 import type { Role } from "@/generated/prisma";
 import { prisma } from "@/lib/prisma";
 
-export const AUTH_COOKIE_NAME = "resik_wage_session";
+export const AUTH_COOKIE_NAME = "loka_asri_session";
 const TOKEN_TTL_SECONDS = 60 * 60 * 12; // 12 hours
 
 export interface SessionPayload {

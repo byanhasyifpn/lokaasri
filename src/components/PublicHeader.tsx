@@ -22,8 +22,8 @@ export function PublicHeader() {
         >
           <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-slate-200/80 bg-slate-50 transition-transform duration-200 group-hover:scale-105 sm:h-12 sm:w-12">
             <Image
-              src="/images/logo-resikwage.png"
-              alt="Logo ResikWage"
+              src="/images/lokaasri.png"
+              alt="Logo LokaAsri"
               width={48}
               height={48}
               priority
@@ -32,10 +32,10 @@ export function PublicHeader() {
           </div>
           <div>
             <span className="block text-base font-bold tracking-tight text-slate-900 transition-colors group-hover:text-[#0F766E] sm:text-lg">
-              ResikWage
+              LokaAsri
             </span>
             <span className="hidden text-[11px] font-medium text-slate-500 sm:block">
-              Pasar Wage Purwokerto
+              Telkom University Purwokerto
             </span>
           </div>
         </Link>
