@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { ReportStatus } from "@/generated/prisma";
+import { ReportStatus } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { uploadImageToCloudinary } from "@/lib/cloudinary";
 import { validateImageDataUrl } from "@/lib/image-validation";

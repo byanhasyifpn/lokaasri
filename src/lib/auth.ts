@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import type { NextResponse } from "next/server";
 import { SignJWT, jwtVerify } from "jose";
-import type { Role } from "@/generated/prisma";
+import type { Role } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 
 export const AUTH_COOKIE_NAME = "loka_asri_session";
