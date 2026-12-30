@@ -5,7 +5,6 @@ import {
   clearAuthCookie,
   verifyAuthToken,
 } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
 
 function redirectToLogin(request: NextRequest, pathname: string): NextResponse {
   const loginUrl = new URL("/login", request.url);
@@ -28,21 +27,11 @@ export async function proxy(request: NextRequest) {
     return redirectToLogin(request, pathname);
   }
 
-  // Re-verify role and isActive directly against Neon PostgreSQL
-  const dbUser = await prisma.user.findUnique({
-    where: { id: session.sub },
-    select: { role: true, isActive: true },
-  });
-
-  if (!dbUser || !dbUser.isActive) {
-    return redirectToLogin(request, pathname);
-  }
-
-  if (pathname.startsWith("/admin") && dbUser.role !== "ADMIN") {
+  if (pathname.startsWith("/admin") && session.role !== "ADMIN") {
     return NextResponse.redirect(new URL("/petugas", request.url));
   }
 
-  if (pathname.startsWith("/petugas") && dbUser.role !== "PETUGAS") {
+  if (pathname.startsWith("/petugas") && session.role !== "PETUGAS") {
     return NextResponse.redirect(new URL("/admin", request.url));
   }
 
